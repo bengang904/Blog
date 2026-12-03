@@ -5,7 +5,30 @@
     <link>https://blog.2024-10-24.zip</link>
     <description>收录技术教程与工具指南</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 29 Sep 2026 16:30:00 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 14:33:00 +0800</lastBuildDate>
+
+    <item>
+      <title>快速大文件切片</title>
+      <link>https://blog.2024-10-24.zip/blog.html?id=subfinder</link>
+      <guid isPermaLink="false">subfinder</guid>
+      <pubDate>Thu, 03 Dec 2026 14:33:00 +0800</pubDate>
+      <description><![CDATA[
+        <p>在 Github 下载 subfinder：</p>
+        <a href="https://github.com/projectdiscovery/subfinder/releases" target="_blank">https://github.com/projectdiscovery/subfinder/releasesS</a>
+        <h3>在 cmd 终端的根目录，输入以下命令：</h3>
+        <pre><code class="language-javascript">subfinder -d example.com -all -silent -o subdomains.txt</code></pre>
+        <p>替换为需扫描的网站域名即可，扫描的结果将保存到 subdomains.txt 中</p>
+      ]]></description>
+      <data_title>subfinder 扫描网站子域名</data_title>
+      <meta>subfinder 扫描网站子域名 · 2026-12-03</meta>
+      <excerpt>subfinder 扫描网站子域名</excerpt>
+      <cover_img>logo/subfinder.jpg</cover_img>
+      <tags>
+        <tag>subfinder</tag>
+        <tag>子域名</tag>
+        <tag>扫描</tag>
+      </tags>
+    </item>
 
     <item>
       <title>快速大文件切片</title>
