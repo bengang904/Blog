@@ -5,13 +5,13 @@
     <link>https://blog.2024-10-24.zip</link>
     <description>收录技术教程与工具指南</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 16 Dec 2026 00:30:00 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:25:00 +0800</lastBuildDate>
 
     <item>
       <title>在 VSCodium 运行 C/C++</title>
       <link>https://blog.2024-10-24.zip/blog.html?id=VSCodium-c</link>
       <guid isPermaLink="false">VSCodium-c</guid>
-      <pubDate>Wed, 16 Dec 2026 00:30:00 +0800</pubDate>
+      <pubDate>Wed, 16 Dec 2026 00:25:00 +0800</pubDate>
       <description><![CDATA[
         <p>Visual Studio Code 的源代码是开源的（MIT 许可），但可供下载的客户端采用非开源软件许可</p>
         <p>VSCodium 是基于微软 Visual Studio Code 开源代码构建的免费、开源代码编辑器，移除了微软品牌、专有遥测及部分专有服务。可作为 Visual Studio Code 的替代品。</p>
@@ -36,15 +36,14 @@
         <pre><code class="language-javascript">Preferences: Open User Settings (JSON)</code></pre>
         <p>按下回车键，将会弹出 settings.json 的配置</p>
         <p>添加下方的配置：</p>
-        <pre><code class="language-javascript"> 
-        // 默认文件编码
-        "files.encoding": "utf8",
-        // 默认使用 PowerShell
-        "terminal.integrated.defaultProfile.windows": "PowerShell",
-        // 终端 UTF-8 环境
-        "terminal.integrated.env.windows": {
-        "LANG": "zh_CN.UTF-8"
-        }</code></pre>
+        <pre><code class="language-javascript"> // 默认文件编码
+"files.encoding": "utf8",
+// 默认使用 PowerShell
+"terminal.integrated.defaultProfile.windows": "PowerShell",
+// 终端 UTF-8 环境
+"terminal.integrated.env.windows": {
+"LANG": "zh_CN.UTF-8"
+}</code></pre>
         <p>打开 PowerShell 执行：</p>
         <pre><code class="language-javascript">Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned</code></pre>
         <p>按下回车键，在提示后执行 Y 进行确认</p>
@@ -53,13 +52,12 @@
         <pre><code class="language-javascript">New-Item -ItemType File -Force -Path $PROFILE</code></pre>
         <pre><code class="language-javascript">notepad $PROFILE</code></pre>
         <p>在弹出的记事本写入以下内容并保存：</p>
-        <pre><code class="language-javascript">
-        # Windows 控制台 UTF-8
-        chcp.com 65001 > $null
-        $utf8 = New-Object System.Text.UTF8Encoding($false)
-        [Console]::InputEncoding = $utf8
-        [Console]::OutputEncoding = $utf8
-        $OutputEncoding = $utf8</code></pre>
+        <pre><code class="language-javascript"># Windows 控制台 UTF-8
+chcp.com 65001 > $null
+$utf8 = New-Object System.Text.UTF8Encoding($false)
+[Console]::InputEncoding = $utf8
+[Console]::OutputEncoding = $utf8
+$OutputEncoding = $utf8</code></pre>
         <p>输入该 PowerShell 命令以重新加载配置：</p>
         <pre><code class="language-javascript">. $PROFILE</code></pre>
         <p>重启 VSCodium，进行运行测试</p>
