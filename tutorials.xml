@@ -5,7 +5,75 @@
     <link>https://blog.2024-10-24.zip</link>
     <description>收录技术教程与工具指南</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 03 Dec 2026 14:33:00 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:30:00 +0800</lastBuildDate>
+
+    <item>
+      <title>在 VSCodium 运行 C/C++</title>
+      <link>https://blog.2024-10-24.zip/blog.html?id=VSCodium-c</link>
+      <guid isPermaLink="false">VSCodium-c</guid>
+      <pubDate>Wed, 16 Dec 2026 00:30:00 +0800</pubDate>
+      <description><![CDATA[
+        <p>Visual Studio Code 的源代码是开源的（MIT 许可），但可供下载的客户端采用非开源软件许可</p>
+        <p>VSCodium 是基于微软 Visual Studio Code 开源代码构建的免费、开源代码编辑器，移除了微软品牌、专有遥测及部分专有服务。可作为 Visual Studio Code 的替代品。</p>
+        <h3>一. 配置本地 gcc 环境</h3>
+        <p>先下载 MSYS2：</p>
+        <a href="https://github.com/msys2/msys2-installer/releases/download/2026-11-20/msys2-x86_64-20261120.exe" target="_blank">https://github.com/msys2/msys2-installer/releases/download/2026-11-20/msys2-x86_64-20261120.exe</a>
+        <p>下载安装好后，会自动打开 MSYS2 UCRT64</p>
+        <p>同步软件包数据库并更新已安装的软件，执行命令：</p>
+        <pre><code class="language-javascript">pacman -Syu</code></pre>
+        <p>按下回车键，在提示后执行 Y 进行确认。终端将自动关闭，再次打开 MSYS2 UCRT64，</p>
+        <p>在 MSYS2 中使用 pacman 安装 C/C++ 开发环境，运行命令：</p>
+        <pre><code class="language-javascript">pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-gdb mingw-w64-ucrt-x86_64-make</code></pre>
+        <p>按下回车键，在提示后执行 Y 进行确认。安装好后手动关闭终端</p>
+        <p>添加系统 Path 环境变量：默认安装路径是 C:\msys64\ucrt64\bin</p>
+        <p>在 cmd 输入以下命令验证是否成功添加本地 gcc 环境：</p>
+        <pre><code class="language-javascript">gcc --version</code></pre>
+        <h3>二. 在 VSCodium 应用商店安装 C/C++ Compile Run</h3>
+        <p>插件的发布者是：danielpinto8zz6</p>
+        <p>可以添加 main.c 文件，点击运行图标进行运行测试</p>
+        <h3>三. 配置永久兼容中文 UTF-8</h3>
+        <p>在 VSCodium 按 Ctrl + Shift + P，搜索：</p>
+        <pre><code class="language-javascript">Preferences: Open User Settings (JSON)</code></pre>
+        <p>按下回车键，将会弹出 settings.json 的配置</p>
+        <p>添加下方的配置：</p>
+        <pre><code class="language-javascript"> 
+        // 默认文件编码
+        "files.encoding": "utf8",
+        // 默认使用 PowerShell
+        "terminal.integrated.defaultProfile.windows": "PowerShell",
+        // 终端 UTF-8 环境
+        "terminal.integrated.env.windows": {
+        "LANG": "zh_CN.UTF-8"
+        }</code></pre>
+        <p>打开 PowerShell 执行：</p>
+        <pre><code class="language-javascript">Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned</code></pre>
+        <p>按下回车键，在提示后执行 Y 进行确认</p>
+        <p>再依次执行：</p>
+        <pre><code class="language-javascript">New-Item -ItemType Directory -Force -Path (Split-Path $PROFILE)</code></pre>
+        <pre><code class="language-javascript">New-Item -ItemType File -Force -Path $PROFILE</code></pre>
+        <pre><code class="language-javascript">notepad $PROFILE</code></pre>
+        <p>在弹出的记事本写入以下内容并保存：</p>
+        <pre><code class="language-javascript">
+        # Windows 控制台 UTF-8
+        chcp.com 65001 > $null
+        $utf8 = New-Object System.Text.UTF8Encoding($false)
+        [Console]::InputEncoding = $utf8
+        [Console]::OutputEncoding = $utf8
+        $OutputEncoding = $utf8</code></pre>
+        <p>输入该 PowerShell 命令以重新加载配置：</p>
+        <pre><code class="language-javascript">. $PROFILE</code></pre>
+        <p>重启 VSCodium，进行运行测试</p>
+      ]]></description>
+      <data_title>在 VSCodium 运行 C/C++</data_title>
+      <meta>在 VSCodium 运行 C/C++ · 2026-12-16</meta>
+      <excerpt>在 VSCodium 运行 C/C++</excerpt>
+      <cover_img>logo/VSCodium-c.jpg</cover_img>
+      <tags>
+        <tag>VSCodium</tag>
+        <tag>C/C++</tag>
+        <tag>vscode</tag>
+      </tags>
+    </item>
 
     <item>
       <title>subfinder 扫描网站子域名</title>
